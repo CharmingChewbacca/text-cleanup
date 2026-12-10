@@ -1,0 +1,26 @@
+# Text Cleanup
+
+A simple text cleanup tool that runs entirely in your browser. Paste text to strip its formatting, change its case, remove extra spaces or line breaks, see word and character counts, and copy the result.
+
+**Private by design:** there is no server and no storage. Your text never leaves the page, and the page's security settings block it from sending anything anywhere.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | The page: text box and buttons |
+| `style.css` | How it looks |
+| `settings.js` | **Your custom words** and Title Case small words. Edit this one |
+| `script.js` | How the buttons work |
+
+## Adding a custom word
+
+Open `settings.js` and add a line to `CUSTOM_WORDS`, for example:
+
+```js
+const CUSTOM_WORDS = [
+  "Morgan Creative",
+  "Dudes & Dads",
+  "iPhone",
+];
+```

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Privacy lock: this page may only load its own files, and is NOT allowed
+       to send anything anywhere (connect-src 'none', form-action 'none'). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Text Cleanup</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Text Cleanup</h1>
+      <p class="lede">Paste text to strip its formatting, then tidy it up and copy it.
+        Everything happens on your computer. Nothing is sent or saved.</p>
+    </header>
+
+    <section class="editor">
+      <label for="text" class="visually-hidden">Your text</label>
+      <textarea id="text" placeholder="Paste or type your text here…" spellcheck="true"></textarea>
+
+      <div class="meta">
+        <p id="counts" class="counts" aria-live="polite">
+          <span><strong id="word-count">0</strong> words</span>
+          <span><strong id="char-count">0</strong> characters</span>
+        </p>
+        <label class="switch">
+          <input type="checkbox" id="keep-breaks" checked>
+          <span>Keep line breaks</span>
+        </label>
+      </div>
+    </section>
+
+    <aside class="controls">
+      <section aria-labelledby="case-heading">
+        <h2 id="case-heading">Change case</h2>
+        <div class="grid">
+          <button type="button" data-case="upper">UPPERCASE</button>
+          <button type="button" data-case="lower">lowercase</button>
+          <button type="button" data-case="title">Title Case</button>
+          <button type="button" data-case="sentence">Sentence case</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="clean-heading">
+        <h2 id="clean-heading">Clean up</h2>
+        <div class="grid">
+          <button type="button" id="spaces-btn" class="wide">Remove extra spaces</button>
+          <button type="button" id="periods-btn" class="wide">Add missing periods</button>
+          <button type="button" id="undo-btn" disabled>Undo</button>
+          <button type="button" id="clear-btn">Clear</button>
+        </div>
+      </section>
+
+      <div class="copy-bar">
+        <button type="button" id="copy-btn" class="primary">Copy text</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

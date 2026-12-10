@@ -1,0 +1,162 @@
+/* ---------- Colors & font (change these to restyle the whole page) ---------- */
+:root {
+  --ink: #1d2327;
+  --muted: #5d6770;
+  --line: #dfe3e7;
+  --soft: #f4f6f8;
+  --accent: #2563eb;        /* friendly blue */
+  --accent-dark: #1d4ed8;
+  --accent-soft: #e8effd;
+  --radius: 14px;
+  /* System fonts only: no font is downloaded from the internet. */
+  --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system,
+          Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.top h1 { margin: 0 0 4px; font-size: 1.9rem; letter-spacing: -0.01em; }
+.lede  { margin: 0; color: var(--muted); max-width: 60ch; }
+
+/* Wide screens: text box on the left, buttons on the right */
+@media (min-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-areas: "top top" "editor controls";
+    align-items: start;
+    column-gap: 28px;
+    padding-top: 40px;
+  }
+  .top      { grid-area: top; }
+  .editor   { grid-area: editor; }
+  .controls { grid-area: controls; position: sticky; top: 24px; }
+  textarea  { min-height: calc(100vh - 230px); }
+}
+
+/* ---------- Text box ---------- */
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 45vh;
+  padding: 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;           /* 16px+ stops phones from zooming in */
+  line-height: 1.6;
+  resize: vertical;
+}
+textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+textarea::placeholder { color: #9aa3ab; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 12px;
+}
+.counts { margin: 0; color: var(--muted); display: flex; gap: 18px; }
+.counts strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- On/off switch ---------- */
+.switch {
+  display: inline-flex; align-items: center; gap: 10px;
+  cursor: pointer; font-weight: 600; user-select: none;
+  min-height: 44px;
+}
+.switch input {
+  appearance: none; -webkit-appearance: none;
+  position: relative; flex: none; margin: 0;
+  width: 50px; height: 30px; border-radius: 999px;
+  background: #c3cad1; cursor: pointer;
+  transition: background 0.15s;
+}
+.switch input::after {
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(20px); }
+.switch input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Buttons ---------- */
+.controls section + section { margin-top: 22px; }
+.controls h2 {
+  margin: 0 0 10px;
+  font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid .wide { grid-column: 1 / -1; }
+
+button {
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit; font-weight: 600; font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, transform 0.06s;
+}
+button:hover:not(:disabled) { background: var(--soft); border-color: #c9d0d6; }
+button:active:not(:disabled) { transform: scale(0.98); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { color: #a7afb6; cursor: not-allowed; }
+
+button.primary {
+  width: 100%;
+  min-height: 64px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.15rem;
+}
+button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+button.primary.copied { background: var(--accent-dark); }
+
+.copy-bar { margin-top: 24px; }
+.status { min-height: 1.5em; margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
+
+/* Phones: keep the Copy button within reach at the bottom of the screen */
+@media (max-width: 899px) {
+  .copy-bar {
+    position: sticky; bottom: 0;
+    margin: 20px -20px 0; padding: 14px 20px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--line);
+  }
+}
