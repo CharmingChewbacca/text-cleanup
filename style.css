@@ -148,7 +148,29 @@ button.primary {
 button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
 button.primary.copied { background: var(--accent-dark); }
 
+/* ---------- Find and replace ---------- */
+.find { display: grid; gap: 10px; margin: 0; }
+.find input[type="text"] {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+}
+.find input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.find-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.find-row button { flex: 1; max-width: 170px; }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
 .copy-bar { margin-top: 24px; }
+/* Undo · Clear · Copy text on one row; Copy gets the most room */
+.actions { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
+.actions button { min-height: 64px; padding: 10px 8px; }
 .status { min-height: 1.5em; margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
 
 /* Phones: keep the Copy button within reach at the bottom of the screen */

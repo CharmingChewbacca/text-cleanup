@@ -85,23 +85,21 @@
       .replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, ""); // invisible characters
   }
 
-  const removeLineBreaks = (text) => text.replace(/[ \t]*\n\s*/g, " ");
+  // Joins lines that were broken mid-paragraph, but keeps paragraphs apart:
+  // a blank line between paragraphs stays (as exactly one blank line).
+  const removeLineBreaks = (text) =>
+    text
+      .split(/\n[ \t]*\n\s*/)                          // split into paragraphs
+      .map((para) => para.replace(/[ \t]*\n[ \t]*/g, " "))  // join lines inside each
+      .join("\n\n");
 
   const removeExtraSpaces = (text) =>
     text
-      .replace(/[ \t]+/g, " ")   // runs of spaces/tabs → one space
-      .replace(/ ?\n ?/g, "\n")  // no stray spaces at line starts/ends
+      .replace(/[ \t]+/g, " ")    // runs of spaces/tabs → one space
+      .replace(/ ?\n ?/g, "\n")   // no stray spaces at line starts/ends
+      .replace(/\n{3,}/g, "\n\n") // several blank lines in a row → one
       .trim();
 
-  // Adds a period to each line that doesn't already end in punctuation.
-  // Lines ending in . ! ? … : or ; (even inside quotes or brackets) are left alone.
-  const addMissingPeriods = (text) =>
-    text.split("\n").map((line) => {
-      const trimmed = line.replace(/[ \t]+$/, "");
-      if (!/[\p{L}\p{N}]/u.test(trimmed)) return line;                 // blank or symbols only
-      if (/[.!?…:;]["'”’)\]]*$/.test(trimmed)) return line;           // already punctuated
-      return trimmed.replace(/,$/, "") + ".";                          // swap a trailing comma
-    }).join("\n");
 
   /* ---------------- Counts ---------------- */
   function updateCounts() {
@@ -173,12 +171,24 @@
   });
 
   $("spaces-btn").addEventListener("click", () => {
-    setText(removeExtraSpaces(textBox.value), "Extra spaces removed.");
+    setText(removeExtraSpaces(textBox.value), "Extra spaces and blank lines removed.");
   });
 
-  $("periods-btn").addEventListener("click", () => {
-    setText(addMissingPeriods(textBox.value), "Periods added.");
+
+  // Find and replace (press Enter in either box, or click Replace all).
+  $("find-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const find = $("find-input").value;
+    const replacement = $("replace-input").value;
+    if (!find) return say("Type what to find first.");
+    if (!textBox.value) return say("Paste some text first.");
+    const re = new RegExp(escapeRegExp(find), $("match-case").checked ? "g" : "gi");
+    const count = (textBox.value.match(re) || []).length;
+    if (!count) return say(`“${find}” wasn't found.`);
+    setText(textBox.value.replace(re, () => replacement),
+      `Replaced ${count} ${count === 1 ? "match" : "matches"}.`);
   });
+
 
   $("clear-btn").addEventListener("click", () => {
     setText("", "Cleared. Click Undo to bring it back.");
@@ -192,7 +202,7 @@
   keepBreaks.addEventListener("change", () => {
     if (!keepBreaks.checked) {
       const before = textBox.value;
-      if (/\n/.test(before) && setText(removeLineBreaks(before), "Line breaks removed.")) {
+      if (/\n/.test(before) && setText(removeLineBreaks(before), "Line breaks removed. Paragraphs kept.")) {
         beforeBreaksRemoved = before;
         afterBreaksRemoved = textBox.value;
       } else {

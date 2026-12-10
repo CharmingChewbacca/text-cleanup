@@ -53,14 +53,29 @@
         <h2 id="clean-heading">Clean up</h2>
         <div class="grid">
           <button type="button" id="spaces-btn" class="wide">Remove extra spaces</button>
-          <button type="button" id="periods-btn" class="wide">Add missing periods</button>
-          <button type="button" id="undo-btn" disabled>Undo</button>
-          <button type="button" id="clear-btn">Clear</button>
         </div>
       </section>
 
+      <section aria-labelledby="find-heading">
+        <h2 id="find-heading">Find and replace</h2>
+        <form id="find-form" class="find" autocomplete="off">
+          <label for="find-input" class="visually-hidden">Find</label>
+          <input type="text" id="find-input" placeholder="Find…" spellcheck="false">
+          <label for="replace-input" class="visually-hidden">Replace with</label>
+          <input type="text" id="replace-input" placeholder="Replace with… (leave empty to delete)" spellcheck="false">
+          <div class="find-row">
+            <label class="check"><input type="checkbox" id="match-case"> Match capitals</label>
+            <button type="submit">Replace all</button>
+          </div>
+        </form>
+      </section>
+
       <div class="copy-bar">
-        <button type="button" id="copy-btn" class="primary">Copy text</button>
+        <div class="actions">
+          <button type="button" id="undo-btn" disabled>Undo</button>
+          <button type="button" id="clear-btn">Clear</button>
+          <button type="button" id="copy-btn" class="primary">Copy text</button>
+        </div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </aside>

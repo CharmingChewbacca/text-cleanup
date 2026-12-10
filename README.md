@@ -1,6 +1,6 @@
 # Text Cleanup
 
-A simple text cleanup tool that runs entirely in your browser. Paste text to strip its formatting, change its case, remove extra spaces or line breaks, see word and character counts, and copy the result.
+A simple text cleanup tool that runs entirely in your browser. Paste text to strip its formatting, change its case, remove extra spaces, blank lines or line breaks (keeping paragraphs), find and replace, see word and character counts, and copy the result.
 
 **Private by design:** there is no server and no storage. Your text never leaves the page, and the page's security settings block it from sending anything anywhere.
 
