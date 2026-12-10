@@ -149,7 +149,24 @@ button.primary:hover:not(:disabled) { background: var(--accent-dark); border-col
 button.primary.copied { background: var(--accent-dark); }
 
 /* ---------- Find and replace ---------- */
+/* The heading is a button that opens/closes the section. It looks like the
+   other section labels; the negative margin keeps the same spacing while
+   giving a comfortably large (44px) area to tap. */
+.controls h2.toggle-heading { margin: -12px 0 -2px; }
+button.toggle {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; min-height: 44px; padding: 0;
+  border: 0; border-radius: 6px; background: none;
+  color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit;
+  text-align: left;
+}
+button.toggle:hover:not(:disabled) { background: none; color: var(--ink); }
+button.toggle:active:not(:disabled) { transform: none; }
+.chevron { flex: none; transition: transform 0.15s; }
+button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+
 .find { display: grid; gap: 10px; margin: 0; }
+.find[hidden] { display: none; }
 .find input[type="text"] {
   width: 100%;
   min-height: 50px;
@@ -175,6 +192,15 @@ button.primary.copied { background: var(--accent-dark); }
 
 /* Phones: keep the Copy button within reach at the bottom of the screen */
 @media (max-width: 899px) {
+  /* Text box starts about 7 lines tall, grows with your text (script.js),
+     and stops at 60% of the screen; after that it scrolls inside itself. */
+  textarea {
+    min-height: 0;
+    height: calc(7 * 1.6em + 39px);
+    max-height: 60vh;
+    overflow-y: auto;
+    resize: none;
+  }
   .copy-bar {
     position: sticky; bottom: 0;
     margin: 20px -20px 0; padding: 14px 20px calc(10px + env(safe-area-inset-bottom));

@@ -19,7 +19,7 @@
     <header class="top">
       <h1>Text Cleanup</h1>
       <p class="lede">Paste text to strip its formatting, then tidy it up and copy it.
-        Everything happens on your computer. Nothing is sent or saved.</p>
+        Everything happens on your device. Nothing is sent or saved.</p>
     </header>
 
     <section class="editor">
@@ -57,8 +57,15 @@
       </section>
 
       <section aria-labelledby="find-heading">
-        <h2 id="find-heading">Find and replace</h2>
-        <form id="find-form" class="find" autocomplete="off">
+        <h2 id="find-heading" class="toggle-heading">
+          <button type="button" id="find-toggle" class="toggle" aria-expanded="false" aria-controls="find-form">
+            <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+              <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Find and replace
+          </button>
+        </h2>
+        <form id="find-form" class="find" autocomplete="off" hidden>
           <label for="find-input" class="visually-hidden">Find</label>
           <input type="text" id="find-input" placeholder="Find…" spellcheck="false">
           <label for="replace-input" class="visually-hidden">Replace with</label>

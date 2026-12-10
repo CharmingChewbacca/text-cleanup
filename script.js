@@ -101,8 +101,27 @@
       .trim();
 
 
+  /* ---------------- Auto-growing text box (phones only) ---------------- */
+  // Same breakpoint as style.css. On desktop the box keeps its CSS size.
+  const smallScreen = window.matchMedia("(max-width: 899px)");
+  const startHeight = () => parseFloat(getComputedStyle(textBox).lineHeight) * 7 + 39;
+  function autoGrow() {
+    if (!smallScreen.matches) {
+      textBox.style.height = "";
+      return;
+    }
+    const scrollY = window.scrollY;      // stop the page jumping while we measure
+    textBox.style.height = "auto";
+    const border = textBox.offsetHeight - textBox.clientHeight;
+    const needed = textBox.scrollHeight + border;
+    textBox.style.height = Math.max(needed, startHeight()) + "px"; // CSS max-height caps it
+    window.scrollTo(0, scrollY);
+  }
+  smallScreen.addEventListener("change", autoGrow);
+
   /* ---------------- Counts ---------------- */
   function updateCounts() {
+    autoGrow();
     const text = textBox.value;
     const words = (text.match(/\S+/g) || []).length;
     const chars = Array.from(text).length; // counts emoji as 1
@@ -174,6 +193,14 @@
     setText(removeExtraSpaces(textBox.value), "Extra spaces and blank lines removed.");
   });
 
+
+  // Open/close the Find and replace section (closed when the page loads).
+  $("find-toggle").addEventListener("click", (event) => {
+    const btn = event.currentTarget;
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    $("find-form").hidden = !open;
+  });
 
   // Find and replace (press Enter in either box, or click Replace all).
   $("find-form").addEventListener("submit", (event) => {
