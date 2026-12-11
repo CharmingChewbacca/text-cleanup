@@ -1,5 +1,8 @@
 /* ---------- Colors & font (change these to restyle the whole page) ---------- */
 :root {
+  color-scheme: light dark;  /* this page has its own light AND dark colors */
+  --bg: #fff;               /* page background */
+  --surface: #fff;          /* text box, inputs and buttons */
   --ink: #1d2327;
   --muted: #5d6770;
   --line: #dfe3e7;
@@ -7,10 +10,31 @@
   --accent: #2563eb;        /* friendly blue */
   --accent-dark: #1d4ed8;
   --accent-soft: #e8effd;
+  --line-strong: #c9d0d6;   /* button border on hover */
+  --placeholder: #9aa3ab;
+  --track: #c3cad1;         /* switch when off */
+  --disabled: #a7afb6;
   --radius: 14px;
   /* System fonts only: no font is downloaded from the internet. */
   --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system,
           Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Dark mode: used automatically when the device is set to dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181b;
+    --surface: #1e2125;
+    --ink: #e6e8eb;
+    --muted: #a0a8b1;
+    --line: #353a40;
+    --line-strong: #4a5057;
+    --soft: #272b30;
+    --accent-soft: rgba(37, 99, 235, 0.35);
+    --placeholder: #6f7780;
+    --track: #4a5057;
+    --disabled: #5f666e;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -19,7 +43,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-size: 17px;
@@ -66,7 +90,7 @@ textarea {
   padding: 18px 20px;
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 17px;           /* 16px+ stops phones from zooming in */
@@ -74,7 +98,7 @@ textarea {
   resize: vertical;
 }
 textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-textarea::placeholder { color: #9aa3ab; }
+textarea::placeholder { color: var(--placeholder); }
 
 .meta {
   display: flex;
@@ -97,7 +121,7 @@ textarea::placeholder { color: #9aa3ab; }
   appearance: none; -webkit-appearance: none;
   position: relative; flex: none; margin: 0;
   width: 50px; height: 30px; border-radius: 999px;
-  background: #c3cad1; cursor: pointer;
+  background: var(--track); cursor: pointer;
   transition: background 0.15s;
 }
 .switch input::after {
@@ -126,23 +150,23 @@ button {
   padding: 10px 14px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   font: inherit; font-weight: 600; font-size: 1rem;
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s, transform 0.06s;
 }
-button:hover:not(:disabled) { background: var(--soft); border-color: #c9d0d6; }
+button:hover:not(:disabled) { background: var(--soft); border-color: var(--line-strong); }
 button:active:not(:disabled) { transform: scale(0.98); }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-button:disabled { color: #a7afb6; cursor: not-allowed; }
+button:disabled { color: var(--disabled); cursor: not-allowed; }
 
 button.primary {
   width: 100%;
   min-height: 64px;
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: #fff;               /* white label in light and dark mode */
   font-size: 1.15rem;
 }
 button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
@@ -176,7 +200,7 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   font: inherit;
   font-size: 17px;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
 }
 .find input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .find-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -192,11 +216,11 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 
 /* Phones: keep the Copy button within reach at the bottom of the screen */
 @media (max-width: 899px) {
-  /* Text box starts about 7 lines tall, grows with your text (script.js),
+  /* Text box starts about 5 lines tall, grows with your text (script.js),
      and stops at 60% of the screen; after that it scrolls inside itself. */
   textarea {
     min-height: 0;
-    height: calc(7 * 1.6em + 39px);
+    height: calc(5 * 1.6em + 39px);
     max-height: 60vh;
     overflow-y: auto;
     resize: none;
@@ -204,7 +228,7 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   .copy-bar {
     position: sticky; bottom: 0;
     margin: 20px -20px 0; padding: 14px 20px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.96);
+    background: var(--bg); /* solid, same as the page (light or dark) */
     border-top: 1px solid var(--line);
   }
 }

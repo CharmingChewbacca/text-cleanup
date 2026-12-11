@@ -104,7 +104,7 @@
   /* ---------------- Auto-growing text box (phones only) ---------------- */
   // Same breakpoint as style.css. On desktop the box keeps its CSS size.
   const smallScreen = window.matchMedia("(max-width: 899px)");
-  const startHeight = () => parseFloat(getComputedStyle(textBox).lineHeight) * 7 + 39;
+  const startHeight = () => parseFloat(getComputedStyle(textBox).lineHeight) * 5 + 39;
   function autoGrow() {
     if (!smallScreen.matches) {
       textBox.style.height = "";
