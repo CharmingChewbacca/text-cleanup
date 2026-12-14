@@ -102,14 +102,11 @@
 
 
   /* ---------------- Auto-growing text box (phones only) ---------------- */
-  // Same breakpoint as style.css. On desktop the box keeps its CSS size.
+  // Same breakpoint as style.css. On desktop the box keeps its own height.
   const smallScreen = window.matchMedia("(max-width: 899px)");
   const startHeight = () => parseFloat(getComputedStyle(textBox).lineHeight) * 5 + 39;
   function autoGrow() {
-    if (!smallScreen.matches) {
-      textBox.style.height = "";
-      return;
-    }
+    if (!smallScreen.matches) return;
     const scrollY = window.scrollY;      // stop the page jumping while we measure
     textBox.style.height = "auto";
     const border = textBox.offsetHeight - textBox.clientHeight;
@@ -117,7 +114,21 @@
     textBox.style.height = Math.max(needed, startHeight()) + "px"; // CSS max-height caps it
     window.scrollTo(0, scrollY);
   }
-  smallScreen.addEventListener("change", autoGrow);
+  smallScreen.addEventListener("change", () => {
+    textBox.style.height = "";           // start fresh when the layout switches
+    autoGrow();
+  });
+
+  /* ---------------- Text box as tall as the tools (desktop only) ---------------- */
+  // Measures from the top of the tools column to the bottom of the Copy Text row,
+  // again each time the column changes (like when Find and replace opens).
+  // style.css uses the number on desktop only.
+  const tools = document.querySelector(".controls");
+  const lastRow = tools.querySelector(".actions");
+  new ResizeObserver(() => {
+    const height = lastRow.getBoundingClientRect().bottom - tools.getBoundingClientRect().top;
+    textBox.style.setProperty("--tools-height", height + "px");
+  }).observe(tools);
 
   /* ---------------- Counts ---------------- */
   function updateCounts() {

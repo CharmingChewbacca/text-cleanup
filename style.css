@@ -88,14 +88,16 @@ body {
   .top      { grid-area: top; }
   .editor   { grid-area: editor; }
   .controls { grid-area: controls; position: sticky; top: 24px; }
-  textarea  { min-height: calc(100vh - 230px); }
+  /* The text box is as tall as the tools column, down to the bottom of the
+     Undo / Clear / Copy Text row (script.js measures it). You can drag the box
+     taller, but not shorter. */
+  #text     { min-height: var(--tools-height, 393px); }
 }
 
 /* ---------- Text box ---------- */
 textarea {
   display: block;
   width: 100%;
-  min-height: 45vh;
   padding: 18px 20px;
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
