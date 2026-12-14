@@ -16,6 +16,13 @@
   --disabled: #a7afb6;
   --link: #2563eb;
   --radius: 14px;
+  /* Shared by every button and single-line box on the page. Change them here
+     and everything follows. Keep the height at 44px or more (easy to tap) and
+     the text at 16px or more (stops iPhones zooming in when you tap a box). */
+  --control-height: 56px;
+  --control-text: 16px;
+  --control-radius: 12px;
+  --control-border: 1.5px solid var(--line);
   /* System fonts only: no font is downloaded from the internet. */
   --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system,
           Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -148,13 +155,13 @@ textarea::placeholder { color: var(--placeholder); }
 .grid .wide { grid-column: 1 / -1; }
 
 button {
-  min-height: 56px;
+  min-height: var(--control-height);
   padding: 10px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border: var(--control-border);
+  border-radius: var(--control-radius);
   background: var(--surface);
   color: var(--ink);
-  font: inherit; font-weight: 600; font-size: 1rem;
+  font: inherit; font-weight: 600; font-size: var(--control-text);
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s, transform 0.06s;
 }
@@ -165,11 +172,9 @@ button:disabled { color: var(--disabled); cursor: not-allowed; }
 
 button.primary {
   width: 100%;
-  min-height: 64px;
   border-color: var(--accent);
   background: var(--accent);
   color: #fff;               /* white label in light and dark mode */
-  font-size: 1.15rem;
 }
 button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
 button.primary.copied { background: var(--accent-dark); }
@@ -195,12 +200,12 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 .find[hidden] { display: none; }
 .find input[type="text"], .job-input {
   width: 100%;
-  min-height: 50px;
+  min-height: var(--control-height);
   padding: 10px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
+  border: var(--control-border);
+  border-radius: var(--control-radius);
   font: inherit;
-  font-size: 17px;
+  font-size: var(--control-text);
   color: var(--ink);
   background: var(--surface);
 }
@@ -213,7 +218,7 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 .copy-bar { margin-top: 24px; }
 /* Undo · Clear · Copy Text on one row; Copy gets the most room */
 .actions { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
-.actions button { min-height: 64px; padding: 10px 8px; }
+.actions button { padding: 10px 8px; }
 .status { min-height: 1.5em; margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
 
 /* Phones: keep the Copy button within reach at the bottom of the screen */
@@ -288,9 +293,12 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 
 .job-output { display: grid; gap: 10px; }
 textarea.job-result {
-  min-height: 64px; height: auto; max-height: none;
-  padding: 17px 14px;
-  border-radius: 12px;
+  /* One line matches the other boxes; a long name wraps and makes it taller. */
+  min-height: var(--control-height); height: auto; max-height: none;
+  padding: calc((var(--control-height) - 1.6em - 4px) / 2) 14px;
+  border: var(--control-border);
+  border-radius: var(--control-radius);
+  font-size: var(--control-text);
   overflow: hidden;
   word-break: break-all;     /* fill each line; don't break early at the hyphen */
   resize: none;
