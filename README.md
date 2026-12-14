@@ -16,6 +16,7 @@ Below it, **Job File Name** turns a job name like `HEW-875: Holiday Mocktail Vid
 | `script.js` | How the Text Cleanup buttons work |
 | `job-file-name.js` | How the Job File Name tool works |
 | `favicon.svg` | Browser tab icon |
+| `favicon-32x32.png`, `favicon-16x16.png` | Tab icons for browsers that can't use the SVG |
 | `apple-touch-icon.png` | iPhone home screen icon |
 
 ## Adding a custom word
