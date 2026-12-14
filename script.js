@@ -265,7 +265,7 @@
     copyBtn.classList.add("copied");
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
-      copyBtn.textContent = "Copy text";
+      copyBtn.textContent = "Copy Text";
       copyBtn.classList.remove("copied");
     }, 1600);
   }

@@ -10,13 +10,19 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <title>Text Cleanup</title>
-  <link rel="icon" href="data:,">
+  <!-- Browser tab icon, and the icon + name used when saved to an iPhone home screen -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <meta name="apple-mobile-web-app-title" content="Text Cleanup">
   <link rel="stylesheet" href="style.css">
   <script src="settings.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="job-file-name.js" defer></script>
 </head>
 <body>
-  <main class="app">
+  <main>
+  <!-- ========== Tool 1: Text Cleanup ========== -->
+  <div class="app">
     <header class="top">
       <h1>Text Cleanup</h1>
       <p class="lede">Paste text to strip its formatting, then tidy it up and copy it.
@@ -53,7 +59,7 @@
       <section aria-labelledby="clean-heading">
         <h2 id="clean-heading">Clean up</h2>
         <div class="grid">
-          <button type="button" id="spaces-btn" class="wide">Remove extra spaces</button>
+          <button type="button" id="spaces-btn" class="wide">Remove Extra Spaces</button>
         </div>
       </section>
 
@@ -82,11 +88,45 @@
         <div class="actions">
           <button type="button" id="undo-btn" disabled>Undo</button>
           <button type="button" id="clear-btn">Clear</button>
-          <button type="button" id="copy-btn" class="primary">Copy text</button>
+          <button type="button" id="copy-btn" class="primary">Copy Text</button>
         </div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </aside>
+  </div>
+
+  <!-- ========== Tool 2: Job File Name ========== -->
+  <section class="job" aria-labelledby="job-heading">
+    <header class="job-top">
+      <h2 id="job-heading">Job File Name</h2>
+      <p class="lede">Paste a job name to turn it into a clean file name.</p>
+    </header>
+
+    <div>
+      <label for="job-input" class="job-label">Job name</label>
+      <input type="text" id="job-input" class="job-input" placeholder="Your job name"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    </div>
+
+    <div role="group" aria-labelledby="job-words-label" aria-describedby="job-hint">
+      <p id="job-words-label" class="job-label">Words</p>
+      <div id="job-words" class="job-words"></div>
+      <p id="job-hint" class="job-hint"></p>
+    </div>
+
+    <div>
+      <div class="job-label-row">
+        <label for="job-result" class="job-label">File name</label>
+        <button type="button" id="job-reset" class="link" hidden>Reset</button>
+      </div>
+      <div class="job-output">
+        <textarea id="job-result" class="job-result" rows="1" placeholder="Your file name"
+                  autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+        <button type="button" id="job-copy" class="primary">Copy File Name</button>
+      </div>
+      <p id="job-note" class="job-hint" role="status" aria-live="polite"></p>
+    </div>
+  </section>
   </main>
 </body>
 </html>

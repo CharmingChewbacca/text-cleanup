@@ -14,6 +14,7 @@
   --placeholder: #9aa3ab;
   --track: #c3cad1;         /* switch when off */
   --disabled: #a7afb6;
+  --link: #2563eb;
   --radius: 14px;
   /* System fonts only: no font is downloaded from the internet. */
   --font: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system,
@@ -34,6 +35,7 @@
     --placeholder: #6f7780;
     --track: #4a5057;
     --disabled: #5f666e;
+    --link: #7ea6ff;          /* lighter blue, readable on dark */
   }
 }
 
@@ -191,7 +193,7 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
 
 .find { display: grid; gap: 10px; margin: 0; }
 .find[hidden] { display: none; }
-.find input[type="text"] {
+.find input[type="text"], .job-input {
   width: 100%;
   min-height: 50px;
   padding: 10px 14px;
@@ -202,14 +204,14 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   color: var(--ink);
   background: var(--surface);
 }
-.find input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.find input[type="text"]:focus, .job-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .find-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .find-row button { flex: 1; max-width: 170px; }
 .check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; }
 .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 
 .copy-bar { margin-top: 24px; }
-/* Undo · Clear · Copy text on one row; Copy gets the most room */
+/* Undo · Clear · Copy Text on one row; Copy gets the most room */
 .actions { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; }
 .actions button { min-height: 64px; padding: 10px 8px; }
 .status { min-height: 1.5em; margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
@@ -232,3 +234,75 @@ button.toggle[aria-expanded="true"] .chevron { transform: rotate(90deg); }
     border-top: 1px solid var(--line);
   }
 }
+
+/* ---------- Job File Name (second tool, below the first) ---------- */
+.job {
+  max-width: 1140px;         /* lines up with the main tool's edges */
+  margin: 28px auto 0;
+  padding: 36px 0 56px;
+  border-top: 2px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+@media (max-width: 1179px) { .job { margin-left: 20px; margin-right: 20px; } }
+
+.job-top h2 { margin: 0 0 4px; font-size: 1.9rem; letter-spacing: -0.01em; }
+
+.job-label {
+  display: block; margin: 0 0 10px;
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.job-label-row { display: flex; justify-content: space-between; align-items: baseline; }
+.job-input::placeholder { color: var(--placeholder); }
+.job-hint { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Word chips, with a tappable gap after each one */
+.job-words { display: flex; flex-wrap: wrap; row-gap: 8px; }
+.job-words:empty { display: none; }
+.job-unit { display: inline-flex; align-items: center; max-width: 100%; }
+.chip {
+  min-height: 44px; min-width: 44px; padding: 6px 14px;
+  overflow-wrap: anywhere;
+}
+.chip[aria-pressed="false"] {
+  border-style: dashed; background: none;
+  color: var(--muted); font-weight: 400; text-decoration: line-through;
+}
+.gap {
+  flex: none; position: relative;
+  width: 36px; min-height: 44px; padding: 0;
+  border: 0; border-radius: 8px; background: none;
+}
+/* The mark inside a gap: faint dashes when off, a solid blue bar when on */
+.gap::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 12px;
+  border-bottom: 2px dashed var(--muted); opacity: 0.6;
+}
+.gap[aria-pressed="true"]::after {
+  left: 8px; right: 8px;
+  border-bottom: 4px solid var(--accent); opacity: 1;
+}
+.gap:disabled::after { opacity: 0.2; }
+
+.job-output { display: grid; gap: 10px; }
+textarea.job-result {
+  min-height: 64px; height: auto; max-height: none;
+  padding: 17px 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  word-break: break-all;     /* fill each line; don't break early at the hyphen */
+  resize: none;
+}
+@media (min-width: 900px) {
+  .job-output { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+}
+
+/* A button that looks like a text link */
+button.link {
+  min-height: 0; padding: 10px; margin: -10px;
+  border: 0; background: none;
+  color: var(--link); font-size: 0.95rem; text-decoration: underline;
+}
+button.link:hover:not(:disabled) { background: none; }
